@@ -31,25 +31,19 @@ if [[ ! -f "$cover_letter" ]]; then
   exit 1
 fi
 
-extract_first_match() {
-  local file="$1"
-  local regex="$2"
-  perl -ne "if (/${regex}/) { print \$1; exit }" "$file"
-}
-
 trim() {
   printf '%s' "$1" | sed -E 's/^\s+//; s/\s+$//'
 }
 
 # Supports \title{...} and \title[short]{...}
-manuscript_title="$(extract_first_match "$manuscript" '\\\\title(?:\[[^\]]*\])?\{([^}]*)\}')"
+manuscript_title="$(rg -o -m1 '\\title(\[[^\]]*\])?\{[^}]*\}' "$manuscript" | sed -E 's/^\\title(\[[^\]]*\])?\{(.*)\}$/\2/')"
 # Supports \author{...} and \author[inst]{...}
-manuscript_author="$(extract_first_match "$manuscript" '\\\\author(?:\[[^\]]*\])?\{([^}]*)\}')"
+manuscript_author="$(rg -o -m1 '\\author(\[[^\]]*\])?\{[^}]*\}' "$manuscript" | sed -E 's/^\\author(\[[^\]]*\])?\{(.*)\}$/\2/')"
 
 # cover letter has "... titled \textbf{...} for consideration ..."
-cover_title="$(extract_first_match "$cover_letter" '\\\\textbf\{([^}]*)\}')"
+cover_title="$(rg -o -m1 '\\textbf\{[^}]*\}' "$cover_letter" | sed -E 's/^\\textbf\{(.*)\}$/\1/')"
 # first token in signature block before first \\
-cover_author="$(extract_first_match "$cover_letter" '\\\\signature\{([^\\}]*)')"
+cover_author="$(rg -o -m1 '\\signature\{[^}]*\}' "$cover_letter" | sed -E 's/^\\signature\{([^\\]+).*$/\1/')"
 
 manuscript_title="$(trim "$manuscript_title")"
 manuscript_author="$(trim "$manuscript_author")"

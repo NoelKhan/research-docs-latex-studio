@@ -1,0 +1,23 @@
+# Submission Manifest
+
+## Metadata
+
+- Venue: springer
+- Track/Journal: Main
+- Submission URL: https://submit.example
+- Deadline: 2026-10-01
+- Corresponding author: Noel Khan
+- Keywords: qa,docs
+
+## File Map
+
+- README.md
+- assets
+- cover_letter.tex
+- graphical_abstract.md
+- highlights.md
+- manuscript.tex
+- pre_submission_checklist.md
+- submission_manifest.md
+- venue_metadata.md
+- venue_requirements.md

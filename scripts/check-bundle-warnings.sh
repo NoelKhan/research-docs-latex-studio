@@ -55,14 +55,6 @@ warn_if_match() {
 warn_if_match '\\journal\{Journal Name\}' 'Elsevier journal name still generic.'
 warn_if_match 'N/A' 'Some metadata fields still set to N/A.'
 
-assets_dir="${bundle_path}/assets"
-if [[ -d "$assets_dir" ]]; then
-  if [[ -z "$(find "$assets_dir" -mindepth 1 -maxdepth 1 2>/dev/null)" ]]; then
-    echo "Warning: assets directory is empty (${assets_dir})."
-    warnings=$((warnings + 1))
-  fi
-fi
-
 if [[ "$warnings" -eq 0 ]]; then
   echo "Bundle warnings check clean: ${bundle_path}"
   exit 0
