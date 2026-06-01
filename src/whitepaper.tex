@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+
+\title{Technical Whitepaper Template}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{Executive Summary}
+Summarize the technical position, business implications, and why this approach matters now.
+
+\section{Context and Problem Framing}
+Describe current limitations and architecture-level tradeoffs.
+
+\section{Proposed Solution}
+\subsection{Architecture}
+\begin{figure}[htbp]
+\centering
+\input{figures/architecture.tikz}
+\caption{System architecture overview.}
+\end{figure}
+
+\subsection{Performance}
+\begin{figure}[htbp]
+\centering
+\input{figures/performance_plot.tikz}
+\caption{Performance profile under representative workloads.}
+\end{figure}
+
+\section{Security, Compliance, and Risk}
+Document assumptions, data handling constraints, and mitigation controls.
+
+\section{Adoption Roadmap}
+\begin{table}[htbp]
+\centering
+\caption{Rollout plan}
+\begin{tabular}{lll}
+\toprule
+Phase & Scope & Success Criteria \\
+\midrule
+Pilot & Single team & Stable KPI trend \\
+Scale-Up & Multi-team & Operational acceptance \\
+Production & Org-wide & Measurable ROI \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+Close with recommendations, known limits, and next actions.
+
+\end{document}

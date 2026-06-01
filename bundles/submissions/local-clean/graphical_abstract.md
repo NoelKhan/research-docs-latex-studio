@@ -1,0 +1,1 @@
+Prepared graphical abstract details.

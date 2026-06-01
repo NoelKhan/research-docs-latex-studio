@@ -1,0 +1,34 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{researchstudio}[2026/05/30 Research Docs Studio Style]
+
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+
+\definecolor{studioBlue}{HTML}{123B5D}
+\definecolor{studioGold}{HTML}{C7912E}
+\definecolor{studioSoft}{HTML}{F4F7FB}
+
+\newtcolorbox{insightbox}{
+  colback=studioSoft,
+  colframe=studioBlue,
+  boxrule=0.9pt,
+  arc=2pt,
+  left=6pt,
+  right=6pt,
+  top=6pt,
+  bottom=6pt,
+  title=Research Insight,
+  fonttitle=\bfseries
+}
+
+\titleformat{\chapter}
+  {\normalfont\huge\bfseries\color{studioBlue}}
+  {\thechapter}{1em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{studioBlue}{Research Docs Studio}}
+\fancyhead[R]{\textcolor{studioGold}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}

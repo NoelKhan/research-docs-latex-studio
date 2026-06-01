@@ -1,0 +1,59 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\title{Springer LNCS Template for Research Docs Studio}
+\author{Your Name}
+\institute{Your Institution \\ \email{your.email@example.com}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This template targets Springer LNCS-style conference proceedings and gives a clean starting structure.
+\keywords{LaTeX \and Springer \and LNCS \and Research Writing}
+\end{abstract}
+
+\section{Introduction}
+Use this template when your target venue requests LNCS formatting.
+
+\section{Method}
+\begin{equation}
+\mathcal{J}(\theta) = \frac{1}{n}\sum_{i=1}^{n} \ell\left(f_\theta(x_i), y_i\right)
+\end{equation}
+
+\section{Architecture}
+\begin{figure}[htbp]
+\centering
+\input{figures/architecture.tikz}
+\caption{Pipeline for the proposed study.}
+\end{figure}
+
+\section{Results}
+\begin{table}[htbp]
+\centering
+\caption{Illustrative summary metrics}
+\begin{tabular}{lcc}
+\toprule
+Model & Score & Latency \\
+\midrule
+Base & 0.85 & 24 ms \\
+Proposed & 0.91 & 19 ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+Replace placeholder sections with your final content and references.
+
+\bibliographystyle{splncs04}
+\bibliography{refs/references}
+
+\end{document}

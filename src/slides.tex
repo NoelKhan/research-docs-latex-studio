@@ -1,0 +1,49 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\title{Research Presentation Template}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Research Question}
+\begin{itemize}
+    \item Define the core hypothesis.
+    \item Explain why the problem matters.
+    \item Summarize expected impact.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Method Snapshot}
+\begin{equation*}
+\mathcal{J}(\theta) = \frac{1}{n}\sum_{i=1}^{n} \ell\left(f_\theta(x_i), y_i\right)
+\end{equation*}
+\end{frame}
+
+\begin{frame}{Performance Curve}
+\centering
+\input{figures/performance_plot.tikz}
+\end{frame}
+
+\begin{frame}{Takeaways}
+\begin{block}{Main Result}
+The proposed approach improves stability and final performance.
+\end{block}
+\begin{alertblock}{Next Work}
+Scale to larger datasets and perform stress testing.
+\end{alertblock}
+\end{frame}
+
+\end{document}

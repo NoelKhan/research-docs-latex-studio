@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\input{src/preamble.tex}
+\addbibresource{refs/references.bib}
+
+\title{Journal-Style Article Template}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This template is optimized for concise publication-style manuscripts with citations, equations, and compact figures.
+\end{abstract}
+
+\section{Introduction}
+Article mode is ideal for papers, short communications, and technical notes.
+
+\section{Method}
+\begin{equation}
+\hat{\theta} = \arg\min_{\theta} \sum_{i=1}^{n} \ell\left(f_\theta(x_i), y_i\right)
+\end{equation}
+
+\section{Result}
+\begin{figure}[htbp]
+    \centering
+    \input{figures/performance_plot.tikz}
+    \caption{Compact figure in article format.}
+\end{figure}
+
+\section{Conclusion}
+For broader and longer reports, use the report or thesis templates.
+
+\printbibliography
+\end{document}

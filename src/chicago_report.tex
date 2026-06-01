@@ -1,0 +1,58 @@
+\documentclass[11pt]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[backend=biber,authordate]{biblatex-chicago}
+\addbibresource{refs/references.bib}
+
+\title{Chicago-Style Research Report Template}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\chapter{Introduction}
+This template is designed for Chicago author-date workflows.
+
+\chapter{Method}
+\begin{equation}
+\mathcal{L}(\theta)=\frac{1}{n}\sum_{i=1}^{n}\ell\left(f_\theta(x_i),y_i\right)
+\end{equation}
+
+\chapter{Evidence}
+\begin{figure}[htbp]
+\centering
+\input{figures/architecture.tikz}
+\caption{Conceptual process model.}
+\end{figure}
+
+\chapter{Results}
+\begin{table}[htbp]
+\centering
+\caption{Comparative outcomes}
+\begin{tabular}{lcc}
+\toprule
+Model & Score & Runtime \\
+\midrule
+Baseline & 0.84 & 22 min \\
+Proposed & 0.91 & 18 min \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{Conclusion}
+Add synthesis, implications, and recommendations.
+
+\printbibliography
+\end{document}

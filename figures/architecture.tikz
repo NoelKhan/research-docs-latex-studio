@@ -1,0 +1,14 @@
+\begin{tikzpicture}[
+    node distance=1.9cm,
+    block/.style={rectangle, draw, rounded corners, align=center, minimum width=2.8cm, minimum height=1cm},
+    arrow/.style={-Latex, thick}
+]
+\node[block] (data) {Data\\Acquisition};
+\node[block, right=of data] (prep) {Preprocessing};
+\node[block, right=of prep] (model) {Modeling};
+\node[block, right=of model] (eval) {Evaluation};
+
+\draw[arrow] (data) -- (prep);
+\draw[arrow] (prep) -- (model);
+\draw[arrow] (model) -- (eval);
+\end{tikzpicture}

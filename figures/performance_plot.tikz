@@ -1,0 +1,22 @@
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.8\linewidth,
+    height=0.38\linewidth,
+    xlabel={Epoch},
+    ylabel={Validation Score},
+    ymin=0.70,
+    ymax=0.95,
+    grid=major,
+    legend pos=south east
+]
+\addplot+[mark=*] coordinates {
+    (1,0.72) (5,0.78) (10,0.83) (20,0.87) (30,0.90) (40,0.915) (50,0.922)
+};
+\addlegendentry{Model A}
+
+\addplot+[mark=square*] coordinates {
+    (1,0.70) (5,0.76) (10,0.80) (20,0.85) (30,0.88) (40,0.892) (50,0.901)
+};
+\addlegendentry{Baseline}
+\end{axis}
+\end{tikzpicture}

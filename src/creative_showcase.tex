@@ -1,0 +1,63 @@
+\documentclass[11pt]{report}
+\input{src/preamble.tex}
+\usepackage{styles/researchstudio}
+\addbibresource{refs/references.bib}
+
+\title{Creative Research Showcase Template}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\chapter{Narrative + Rigor}
+\begin{insightbox}
+Blend formal research logic with visual storytelling: make one core claim per section, then support it with one equation, one figure, and one table.
+\end{insightbox}
+
+\section{Stylized Equation Block}
+\begin{equation}
+\mathcal{S}(x) = \alpha \cdot \frac{\partial f}{\partial x} + (1-\alpha)\cdot g(x)
+\end{equation}
+
+\section{Multi-Figure Composition}
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \input{figures/architecture.tikz}
+        \caption{Pipeline}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \input{figures/performance_plot.tikz}
+        \caption{Performance}
+    \end{subfigure}
+    \caption{Two-panel storytelling layout.}
+\end{figure}
+
+\section{Limits and Asymptotics}
+\begin{equation}
+\lim_{n\to\infty} \frac{1}{n}\sum_{i=1}^{n} X_i = \mathbb{E}[X]
+\end{equation}
+
+\chapter{Design Patterns for Reports}
+\begin{table}[htbp]
+\centering
+\caption{Creative design levers and when to use them}
+\begin{tabular}{p{0.28\textwidth}p{0.6\textwidth}}
+\toprule
+Lever & Use Case \\
+\midrule
+Color-accent callouts & Highlight critical assumptions and caveats. \\
+Multi-panel figures & Compare methods and outcomes side-by-side. \\
+Appendix deep dives & Keep main narrative focused while preserving detail. \\
+Algorithm boxes & Show reproducible procedure compactly. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\printbibliography
+\end{document}

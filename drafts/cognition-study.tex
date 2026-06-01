@@ -1,0 +1,55 @@
+\documentclass[man]{apa7}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\title{Cognition Study}
+\shorttitle{APA REPORT TEMPLATE}
+\author{Noel Khan}
+\affiliation{Your Institution}
+\authornote{Correspondence: your.email@example.com}
+
+\abstract{This APA-oriented template supports structured academic writing with equations, tables, and publication-quality illustrations.}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+This template follows a structure suitable for APA-style long-form reporting.
+
+\section{Method}
+\begin{equation}
+\hat{\beta} = \arg\min_{\beta}\sum_{i=1}^{n}(y_i - x_i^\top\beta)^2
+\end{equation}
+
+\section{Results}
+\begin{figure}[htbp]
+\centering
+\input{figures/performance_plot.tikz}
+\caption{Illustrative model trend across epochs.}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Example results summary}
+\begin{tabular}{lcc}
+\toprule
+Condition & Mean & SD \\
+\midrule
+Control & 0.81 & 0.12 \\
+Treatment & 0.90 & 0.10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+Use this area to interpret outcomes, limitations, and future work.
+
+\end{document}

@@ -1,0 +1,61 @@
+\documentclass[sigconf,review,anonymous]{acmart}
+\setcopyright{none}
+\copyrightyear{2026}
+\acmYear{2026}
+\acmDOI{0000000.0000000}
+\acmConference[SampleConf '26]{Sample Conference}{May 2026}{Sample City}
+\acmISBN{978-1-4503-XXXX-X/26/05}
+
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\title{Sample ACM Venue}
+\author{Noel Khan}
+\affiliation{\institution{Anonymous Institution}}
+
+\begin{document}
+\begin{abstract}
+This template helps you bootstrap ACM-style papers with review mode enabled.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+This scaffold targets ACM submissions and supports quick structuring.
+
+\section{Approach}
+\begin{equation}
+\mathcal{L}(\theta) = \frac{1}{n} \sum_{i=1}^{n} \ell\left(f_\theta(x_i), y_i\right)
+\end{equation}
+
+\section{Illustration}
+\begin{figure}
+    \centering
+    \input{figures/architecture.tikz}
+    \caption{Study pipeline overview.}
+\end{figure}
+
+\section{Results}
+\begin{table}
+\caption{Example results in ACM format}
+\centering
+\begin{tabular}{lcc}
+\toprule
+Method & Score & Latency \\
+\midrule
+A & 0.88 & 24 ms \\
+B & 0.91 & 19 ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+Expand this template with your real references, methods, and evaluations.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs/references}
+
+\end{document}

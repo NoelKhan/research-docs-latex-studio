@@ -1,0 +1,68 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\title{Sample IEEE Paper}
+\author{Noel Khan}
+\IEEEauthorblockA{Your Institution\\
+Email: your.email@example.com}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This template provides a fast starting point for IEEE conference submissions, including equations, figures, and compact tables.
+\end{abstract}
+
+\begin{IEEEkeywords}
+research writing, latex, ieee, reproducibility
+\end{IEEEkeywords}
+
+\section{Introduction}
+This document demonstrates IEEE-compatible structure for rapid paper drafting.
+
+\section{Method}
+We optimize:
+\begin{equation}
+\theta^* = \arg\min_{\theta} \sum_{i=1}^{n}\ell(f_\theta(x_i), y_i).
+\end{equation}
+
+\section{Figure Example}
+\begin{figure}[htbp]
+    \centering
+    \input{figures/performance_plot.tikz}
+    \caption{Validation trend for two models.}
+    \label{fig:ieee-curve}
+\end{figure}
+
+\section{Table Example}
+\begin{table}[htbp]
+\caption{Compact benchmark table}
+\label{tab:ieee-bench}
+\centering
+\begin{tabular}{lcc}
+\toprule
+Model & Accuracy & F1 \\
+\midrule
+Baseline & 0.82 & 0.80 \\
+Proposed & 0.90 & 0.89 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+Use this as your IEEE submission seed and expand with your experiments and references.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs/references}
+
+\end{document}

@@ -1,0 +1,41 @@
+\documentclass[12pt,oneside]{book}
+\input{src/preamble.tex}
+\addbibresource{refs/references.bib}
+
+\title{Thesis/Dissertation Template}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+\frontmatter
+\maketitle
+\tableofcontents
+
+\chapter{Abstract}
+A one-page thesis abstract describing motivation, methods, and contributions.
+
+\mainmatter
+\chapter{Introduction}
+Thesis mode supports long-form narrative and deep appendices.
+
+\chapter{Literature Review}
+Compare approaches and identify gaps in prior work \parencite{tufte2006evidence}.
+
+\chapter{Methods}
+\begin{definition}
+A reproducible method is one where data, code, and protocol are sufficiently documented for independent verification.
+\end{definition}
+
+\chapter{Experiments}
+\input{figures/architecture.tikz}
+
+\chapter{Conclusion}
+Summarize findings and future research directions.
+
+\appendix
+\chapter{Supplementary Material}
+Extended derivations and additional figures.
+
+\backmatter
+\printbibliography
+\end{document}
