@@ -103,6 +103,9 @@ This project supports multiple authoring and publishing formats from one workspa
 - One-command finalize pipeline: scripts/finalize-submission.sh
 - Placeholder linting: scripts/lint-bundle-placeholders.sh
 - Cover letter placeholder customization: scripts/customize-cover-letter.sh
+- Manuscript/cover-letter consistency check: scripts/validate-submission-consistency.sh
+- Venue filename policy check: scripts/enforce-venue-filenames.sh
+- Warning scanner (optional strict mode): scripts/check-bundle-warnings.sh
 - Bundle verification: scripts/verify-bundle.sh
 - Bundle ZIP packaging: scripts/package-bundle.sh
 - Output directories: bundles/submissions/ and bundles/revisions/

@@ -22,7 +22,7 @@ COVERLETTER_SRC := src/cover_letter.tex
 MANUSCRIPT_MD := src/manuscript.md
 BIB := refs/references.bib
 
-.PHONY: report article thesis slides poster ieee acm creative elsevier springer apa chicago grant whitepaper response rebuttal coverletter all-pdf html docx epub watch-report bundle-submission bundle-revision bundle-venue bundle-verify bundle-package bundle-manifest bundle-finalize bundle-lint clean
+.PHONY: report article thesis slides poster ieee acm creative elsevier springer apa chicago grant whitepaper response rebuttal coverletter all-pdf html docx epub watch-report bundle-submission bundle-revision bundle-venue bundle-verify bundle-package bundle-manifest bundle-finalize bundle-lint bundle-consistency bundle-venue-policy bundle-warnings clean
 
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
@@ -115,6 +115,15 @@ bundle-finalize:
 
 bundle-lint:
 	@echo "Usage: ./scripts/lint-bundle-placeholders.sh <bundle-path>"
+
+bundle-consistency:
+	@echo "Usage: ./scripts/validate-submission-consistency.sh <bundle-path>"
+
+bundle-venue-policy:
+	@echo "Usage: ./scripts/enforce-venue-filenames.sh <bundle-path> --venue <ieee|acm|elsevier|springer>"
+
+bundle-warnings:
+	@echo "Usage: ./scripts/check-bundle-warnings.sh <bundle-path> [--fail-on-warning]"
 
 clean:
 	$(LATEXMK) -C

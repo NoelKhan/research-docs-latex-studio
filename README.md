@@ -106,6 +106,9 @@ make epub
 - make bundle-manifest: Show submission-manifest generator usage
 - make bundle-finalize: Show one-command finalize pipeline usage
 - make bundle-lint: Show bundle placeholder-lint usage
+- make bundle-consistency: Show manuscript/cover-letter consistency check usage
+- make bundle-venue-policy: Show venue filename policy check usage
+- make bundle-warnings: Show warning scan usage (optional fail mode)
 - make html: Export manuscript to HTML
 - make docx: Export manuscript to DOCX
 - make epub: Export manuscript to EPUB
@@ -221,13 +224,31 @@ Generate or refresh a submission manifest (metadata + file map):
 Run one command to generate venue bundle, create manifest, verify, and package:
 
 ```bash
-./scripts/finalize-submission.sh <venue> <bundle-name> [--title "..."] [--author "..."] [--date "..."] [--track "..."] [--url "..."] [--deadline "..."] [--corresponding "..."] [--keywords "..."] [--notes "..."] [--affiliation "..."] [--department "..."] [--institution "..."] [--city "..."] [--recipient "..."] [--venue-display "..."]
+./scripts/finalize-submission.sh <venue> <bundle-name> [--title "..."] [--author "..."] [--date "..."] [--track "..."] [--url "..."] [--deadline "..."] [--corresponding "..."] [--keywords "..."] [--notes "..."] [--affiliation "..."] [--department "..."] [--institution "..."] [--city "..."] [--recipient "..."] [--venue-display "..."] [--fail-on-warning]
 ```
 
 Lint a bundle for unresolved placeholders before submission:
 
 ```bash
 ./scripts/lint-bundle-placeholders.sh <bundle-path>
+```
+
+Validate manuscript and cover-letter consistency:
+
+```bash
+./scripts/validate-submission-consistency.sh <bundle-path>
+```
+
+Enforce venue file naming policy:
+
+```bash
+./scripts/enforce-venue-filenames.sh <bundle-path> --venue <ieee|acm|elsevier|springer>
+```
+
+Run warning checks (optionally fail on warnings):
+
+```bash
+./scripts/check-bundle-warnings.sh <bundle-path> [--fail-on-warning]
 ```
 
 Auto-fill cover letter placeholders directly (advanced usage):

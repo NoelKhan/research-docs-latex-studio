@@ -4,7 +4,7 @@ set -euo pipefail
 usage() {
   cat <<'EOF'
 Usage:
-  ./scripts/finalize-submission.sh <venue> <bundle-name> [--title "..."] [--author "..."] [--date "..."] [--track "..."] [--url "..."] [--deadline "..."] [--corresponding "..."] [--keywords "..."] [--notes "..."] [--affiliation "..."] [--department "..."] [--institution "..."] [--city "..."] [--recipient "..."] [--venue-display "..."]
+  ./scripts/finalize-submission.sh <venue> <bundle-name> [--title "..."] [--author "..."] [--date "..."] [--track "..."] [--url "..."] [--deadline "..."] [--corresponding "..."] [--keywords "..."] [--notes "..."] [--affiliation "..."] [--department "..."] [--institution "..."] [--city "..."] [--recipient "..."] [--venue-display "..."] [--fail-on-warning]
 
 Example:
   ./scripts/finalize-submission.sh ieee iclr-ready \
@@ -33,6 +33,7 @@ institution="N/A"
 city="N/A"
 recipient="Editor-in-Chief"
 venue_display="${venue}"
+fail_on_warning=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -99,6 +100,10 @@ while [[ $# -gt 0 ]]; do
       venue_display="${2:-$venue}"
       shift 2
       ;;
+    --fail-on-warning)
+      fail_on_warning=1
+      shift
+      ;;
     *)
       echo "Unknown option: $1"
       usage
@@ -123,5 +128,13 @@ bundle_path="bundles/submissions/${bundle_name}"
 ./scripts/generate-submission-manifest.sh "$bundle_path" "${manifest_args[@]}"
 ./scripts/verify-bundle.sh "$bundle_path" submission
 ./scripts/package-bundle.sh "$bundle_path" --venue "$venue"
+./scripts/validate-submission-consistency.sh "$bundle_path"
+./scripts/enforce-venue-filenames.sh "$bundle_path" --venue "$venue"
+
+if [[ "$fail_on_warning" -eq 1 ]]; then
+  ./scripts/check-bundle-warnings.sh "$bundle_path" --fail-on-warning
+else
+  ./scripts/check-bundle-warnings.sh "$bundle_path"
+fi
 
 echo "Finalize complete for: ${bundle_path}"
