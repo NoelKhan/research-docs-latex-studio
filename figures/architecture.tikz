@@ -1,5 +1,4 @@
-% Needs these libraries; loading them here lets any template \input the figure.
-\usetikzlibrary{arrows.meta,positioning}
+% Needs \usetikzlibrary{arrows.meta,positioning} in the including document's preamble.
 \begin{tikzpicture}[
     node distance=1.9cm,
     block/.style={rectangle, draw, rounded corners, align=center, minimum width=2.8cm, minimum height=1cm},
