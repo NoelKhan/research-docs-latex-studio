@@ -36,7 +36,12 @@
 \usepackage{csquotes}
 \usepackage[backend=biber,style=ieee,sorting=ynt]{biblatex}
 
-\newtheorem{theorem}{Theorem}[chapter]
+% Number theorems within chapters where the class has them (report, book), else sections (article)
+\ifdefined\chapter
+  \newtheorem{theorem}{Theorem}[chapter]
+\else
+  \newtheorem{theorem}{Theorem}[section]
+\fi
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{definition}
