@@ -1,302 +1,129 @@
 # Research Docs LaTeX Studio
 
-A complete, creativity-first research writing project for academic and professional documents.
+A LaTeX and pandoc workspace for academic and technical writing. It has two parts:
 
-This workspace is designed to help you write intense, publication-grade reports with:
+- **17 document templates**: journal papers in the IEEE, ACM, Elsevier and Springer classes,
+  APA and Chicago reports, a thesis, slides, a poster, a grant proposal, a whitepaper and the
+  review-cycle letters. They share a bibliography, TikZ/PGFPlots figures and an optional style
+  layer.
+- **A submission pipeline in shell**: it turns a template into a venue-ready bundle. The steps
+  scaffold the bundle, fill in metadata, lint for leftover placeholders, check that the
+  manuscript and cover letter agree, enforce the venue's file names, and zip the result.
 
-- High-quality typography and equations
-- Advanced tables and figures
-- Citation workflows
-- Multiple document formats (report, article, thesis, slides, poster, IEEE paper, ACM paper, Elsevier paper, Springer paper, APA report, Chicago report, grant proposal, whitepaper, response-to-reviewers, rebuttal letter, creative showcase)
-- Multi-output publishing (PDF, HTML, DOCX, EPUB)
+CI builds every PDF and the HTML/DOCX/EPUB exports, and runs the whole pipeline end to end,
+including a strict run that fails on any warning.
 
-## Recommended Tech Stack
+## Quick start
 
-Primary stack (highly recommended):
-
-- TeX distribution: MacTeX (or TeX Live)
-- Build engine: latexmk
-- Bibliography: biber + biblatex
-- Conversion: pandoc + citeproc
-- Writing editor: VS Code + LaTeX Workshop extension
-- Reference manager: Zotero (Better BibTeX auto-export to .bib)
-- Diagram tooling: TikZ/PGFPlots (in-document), draw.io/Inkscape (external)
-- Optional language quality: LTeX or Vale
-
-## Project Layout
-
-- src/report.tex: Main long-form research report template
-- src/article.tex: Journal-style article template
-- src/thesis.tex: Thesis/dissertation scaffold
-- src/slides.tex: Beamer presentation template
-- src/poster.tex: Conference poster template
-- src/ieee_paper.tex: IEEE conference paper template
-- src/acm_paper.tex: ACM paper template
-- src/elsevier_paper.tex: Elsevier submission template
-- src/springer_paper.tex: Springer LNCS template
-- src/apa_report.tex: APA-style report template
-- src/chicago_report.tex: Chicago-style report template
-- src/grant_proposal.tex: Grant proposal template
-- src/whitepaper.tex: Technical whitepaper template
-- src/response_to_reviewers.tex: Point-by-point review response template
-- src/rebuttal_letter.tex: Concise rebuttal letter template
-- src/cover_letter.tex: Journal/conference submission cover letter template
-- src/creative_showcase.tex: Design-heavy creative research template
-- src/manuscript.md: Pandoc markdown source for multi-format exports
-- src/preamble.tex: Shared package and macro setup
-- styles/researchstudio.sty: Optional style layer with callouts and page branding
-- refs/references.bib: Bibliography database
-- figures/architecture.tikz: TikZ figure example
-- figures/performance_plot.tikz: PGFPlots chart example
-- Makefile: Build and export commands
-
-## Quick Start
-
-1. Install dependencies:
+You need a TeX distribution with `latexmk` and `biber`, plus `pandoc` and `ripgrep` (the bundle
+checks use `rg`).
 
 ```bash
+# macOS
 brew install --cask mactex-no-gui
-brew install pandoc ripgrep   # ripgrep is used by the bundle check scripts
-```
+brew install pandoc ripgrep
 
-2. Build the report PDF:
+# Debian/Ubuntu
+sudo apt-get install texlive-full biber latexmk pandoc ripgrep
+```
 
 ```bash
-cd research-docs-latex-studio
-make report
+./scripts/check-deps.sh   # confirms the tools are on PATH
+make report               # build/report.pdf
+make all-pdf              # every template
+make html docx epub       # exports of src/manuscript.md
+make clean
 ```
 
-3. Build all PDF templates:
+## Templates
+
+| `make` target | Source                          | Class        |
+| ------------- | ------------------------------- | ------------ |
+| `report`      | `src/report.tex`                | `report`     |
+| `article`     | `src/article.tex`               | `article`    |
+| `thesis`      | `src/thesis.tex`                | `book`       |
+| `slides`      | `src/slides.tex`                | `beamer`     |
+| `poster`      | `src/poster.tex`                | `article`    |
+| `ieee`        | `src/ieee_paper.tex`            | `IEEEtran`   |
+| `acm`         | `src/acm_paper.tex`             | `acmart`     |
+| `elsevier`    | `src/elsevier_paper.tex`        | `elsarticle` |
+| `springer`    | `src/springer_paper.tex`        | `llncs`      |
+| `apa`         | `src/apa_report.tex`            | `apa7`       |
+| `chicago`     | `src/chicago_report.tex`        | `report`     |
+| `creative`    | `src/creative_showcase.tex`     | `report`     |
+| `grant`       | `src/grant_proposal.tex`        | `article`    |
+| `whitepaper`  | `src/whitepaper.tex`            | `article`    |
+| `response`    | `src/response_to_reviewers.tex` | `article`    |
+| `rebuttal`    | `src/rebuttal_letter.tex`       | `article`    |
+| `coverletter` | `src/cover_letter.tex`          | `letter`     |
+
+`src/preamble.tex` is the shared package and macro setup for the report, article, thesis and
+creative templates. The venue classes bring their own. `FORMATS_AND_DESIGN_GUIDE.md` covers
+when to use which template and the design choices behind them.
+
+## Submission pipeline
+
+Start a document from any template:
 
 ```bash
-make all-pdf
+./scripts/new-doc.sh springer battery-paper --title "Battery Management at Scale" --author "Ada Lovelace"
+# -> drafts/battery-paper.tex
+./scripts/template-wizard.sh   # or pick a template by venue, purpose and tone
 ```
 
-4. Export markdown manuscript to web and office formats:
+Or go straight to a finished bundle in one command. This is the call CI runs with
+`--fail-on-warning`:
 
 ```bash
-make html
-make docx
-make epub
+./scripts/finalize-submission.sh springer my-paper \
+  --title "Battery Management at Scale" --author "Ada Lovelace" \
+  --track "Main" --url "https://example.org/submit" --deadline "2027-03-01" \
+  --corresponding "Ada Lovelace" --keywords "batteries,control" --notes "First submission" \
+  --affiliation "Energy Lab" --department "Engineering" --institution "Example University" \
+  --email "ada@example.org" --city "London" --recipient "Program Chair" \
+  --venue-display "Springer Conference" --fail-on-warning
 ```
 
-## Build Commands
+That produces `bundles/submissions/my-paper/` (manuscript, cover letter, highlights,
+graphical abstract, pre-submission checklist, venue metadata and requirements, and a manifest) and
+`dist/bundles/submissions/my-paper-springer.zip`. Each step is also a script of its own:
 
-- make report: Build report PDF
-- make article: Build article PDF
-- make thesis: Build thesis PDF
-- make slides: Build slide deck PDF
-- make poster: Build poster PDF
-- make ieee: Build IEEE-style PDF
-- make acm: Build ACM-style PDF
-- make creative: Build creative showcase PDF
-- make elsevier: Build Elsevier-style PDF
-- make springer: Build Springer-style PDF
-- make apa: Build APA-style PDF
-- make chicago: Build Chicago-style PDF
-- make grant: Build grant proposal PDF
-- make whitepaper: Build whitepaper PDF
-- make response: Build response-to-reviewers PDF
-- make rebuttal: Build rebuttal-letter PDF
-- make coverletter: Build cover-letter PDF
-- make all-pdf: Build all PDF outputs
-- make bundle-submission: Show submission-bundle generator usage
-- make bundle-revision: Show revision-bundle generator usage
-- make bundle-venue: Show venue-specific bundle generator usage
-- make bundle-verify: Show bundle verification usage
-- make bundle-package: Show bundle ZIP packaging usage
-- make bundle-manifest: Show submission-manifest generator usage
-- make bundle-finalize: Show one-command finalize pipeline usage
-- make bundle-lint: Show bundle placeholder-lint usage
-- make bundle-consistency: Show manuscript/cover-letter consistency check usage
-- make bundle-venue-policy: Show venue filename policy check usage
-- make bundle-warnings: Show warning scan usage (optional fail mode)
-- make html: Export manuscript to HTML
-- make docx: Export manuscript to DOCX
-- make epub: Export manuscript to EPUB
-- make watch-report: Live rebuild while editing report
-- make clean: Clean all generated artifacts
+| Script                               | What it does                                                     |
+| ------------------------------------ | ---------------------------------------------------------------- |
+| `generate-submission-bundle.sh`      | Scaffold an initial-submission bundle from a template            |
+| `generate-revision-bundle.sh`        | Scaffold a revision bundle (revised manuscript, response, log)   |
+| `generate-venue-submission.sh`       | Scaffold a bundle for `ieee`, `acm`, `elsevier` or `springer`    |
+| `customize-cover-letter.sh`          | Fill the cover letter's author, affiliation and recipient        |
+| `generate-submission-manifest.sh`    | Write the bundle's metadata and file map                         |
+| `verify-bundle.sh`                   | Check that a submission or revision bundle has its files         |
+| `lint-bundle-placeholders.sh`        | Fail on leftover placeholders ("Your Name", "TBD", ...)          |
+| `validate-submission-consistency.sh` | Check that manuscript and cover letter agree on title and author |
+| `enforce-venue-filenames.sh`         | Enforce the venue's file naming policy                           |
+| `check-bundle-warnings.sh`           | Report soft problems; `--fail-on-warning` makes them fatal       |
+| `package-bundle.sh`                  | Zip a bundle into `dist/`                                        |
 
-## Notes on Creativity and Design Range
+`bundles/*/sample-*` are worked examples of each bundle type. Anything else the scripts write
+(`drafts/`, other bundles, `dist/`, `build/`) is ignored by git.
 
-Use this studio to mix rigorous academia and bold visual storytelling:
+## Layout
 
-- Theorem/proof blocks for formal writing
-- Multi-panel figures and custom TikZ illustrations
-- Data-heavy tables with longtable and siunitx alignment
-- Algorithm pseudocode blocks
-- Styled callout boxes and appendices
-- Beamer themes for polished talks
-- Poster mode for conferences
-
-## Typical Workflow
-
-1. Draft structure in src/report.tex.
-2. Add references to refs/references.bib.
-3. Build figures in figures/\*.tikz.
-4. Compile with make report.
-5. Derive condensed versions in article/slides/poster.
-6. Export outreach versions via pandoc (HTML/DOCX/EPUB).
-
-## CI Automation
-
-This workspace now includes GitHub Actions automation at:
-
-- .github/workflows/research-docs-latex-studio.yml
-
-It automatically:
-
-- Builds all LaTeX PDFs on pushes and pull requests that touch this project
-- Builds HTML/DOCX/EPUB exports from manuscript.md
-- Uploads generated artifacts for download
-
-## Fast Scaffolding
-
-Create a new draft from any profile:
-
-```bash
-./scripts/new-doc.sh <profile> <name> [--title "..."] [--author "..."] [--date "..."]
+```
+src/          document templates, shared preamble, manuscript.md for pandoc
+styles/       researchstudio.sty: optional callouts and page branding
+figures/      TikZ and PGFPlots figures shared by the templates
+refs/         references.bib
+templates/    highlights, graphical abstract, revision log, per-venue requirements
+checklists/   pre-submission and camera-ready checklists
+scripts/      the submission pipeline and helpers
+bundles/      sample bundles
 ```
 
-Example:
+## Citations
 
-```bash
-./scripts/new-doc.sh springer battery-management-paper --title "Battery Management at Scale" --author "Noel Khan"
-```
+The report, article, thesis, creative and Chicago templates use biblatex and biber with
+`\parencite{key}`. The IEEE, ACM, Elsevier and Springer papers use BibTeX with `\cite{key}`. Both read `refs/references.bib`, and latexmk picks
+the right tool for each.
 
-This creates:
+## License
 
-- drafts/battery-management-paper.tex
-
-Available profiles also include:
-
-- response
-- rebuttal
-- coverletter
-
-## Interactive Template Chooser
-
-Use the wizard to pick a profile based on venue, purpose, and writing mode:
-
-```bash
-./scripts/template-wizard.sh
-```
-
-The wizard can optionally scaffold a draft automatically.
-
-## Bundle Generators
-
-Generate a complete initial-submission package:
-
-```bash
-./scripts/generate-submission-bundle.sh <bundle-name> <profile> [--title "..."] [--author "..."] [--date "..."]
-```
-
-Generate a complete revision-cycle package:
-
-```bash
-./scripts/generate-revision-bundle.sh <bundle-name> <profile> [--title "..."] [--author "..."] [--date "..."]
-```
-
-Generate a venue-specific submission package:
-
-```bash
-./scripts/generate-venue-submission.sh <venue> <bundle-name> [--title "..."] [--author "..."] [--date "..."] [--track "..."] [--url "..."] [--deadline "..."] [--corresponding "..."] [--keywords "..."] [--notes "..."]
-```
-
-Supported venues:
-
-- ieee
-- acm
-- elsevier
-- springer
-
-Verify required files in a bundle:
-
-```bash
-./scripts/verify-bundle.sh <bundle-path> <submission|revision>
-```
-
-Create a ZIP archive for upload/sharing:
-
-```bash
-./scripts/package-bundle.sh <bundle-path> [--venue <name>] [--label <name>]
-```
-
-Generate or refresh a submission manifest (metadata + file map):
-
-```bash
-./scripts/generate-submission-manifest.sh <bundle-path> --venue <name> [--track "..."] [--url "..."] [--deadline "..."] [--corresponding "..."] [--keywords "..."]
-```
-
-Run one command to generate venue bundle, create manifest, verify, and package:
-
-```bash
-./scripts/finalize-submission.sh <venue> <bundle-name> [--title "..."] [--author "..."] [--date "..."] [--track "..."] [--url "..."] [--deadline "..."] [--corresponding "..."] [--keywords "..."] [--notes "..."] [--affiliation "..."] [--department "..."] [--institution "..."] [--city "..."] [--recipient "..."] [--venue-display "..."] [--fail-on-warning]
-```
-
-Lint a bundle for unresolved placeholders before submission:
-
-```bash
-./scripts/lint-bundle-placeholders.sh <bundle-path>
-```
-
-Validate manuscript and cover-letter consistency:
-
-```bash
-./scripts/validate-submission-consistency.sh <bundle-path>
-```
-
-Enforce venue file naming policy:
-
-```bash
-./scripts/enforce-venue-filenames.sh <bundle-path> --venue <ieee|acm|elsevier|springer>
-```
-
-Run warning checks (optionally fail on warnings):
-
-```bash
-./scripts/check-bundle-warnings.sh <bundle-path> [--fail-on-warning]
-```
-
-Auto-fill cover letter placeholders directly (advanced usage):
-
-```bash
-./scripts/customize-cover-letter.sh <cover-letter-path> [--author "..."] [--affiliation "..."] [--department "..."] [--institution "..."] [--city "..."] [--recipient "..."] [--venue-display "..."] [--title "..."]
-```
-
-These create structured folders under:
-
-- bundles/submissions/
-- bundles/revisions/
-
-Each bundle includes manuscript seed files, review-cycle docs, checklists, and an assets folder.
-
-## Submission Checklists
-
-- checklists/pre_submission_checklist.md
-- checklists/camera_ready_checklist.md
-
-## Submission Support Templates
-
-- templates/highlights.md
-- templates/graphical_abstract.md
-- templates/revision_changelog.md
-- templates/venues/ieee_requirements.md
-- templates/venues/acm_requirements.md
-- templates/venues/elsevier_requirements.md
-- templates/venues/springer_requirements.md
-
-## Citation Example
-
-In LaTeX files, cite with:
-
-```tex
-Recent work confirms this trend \parencite{knuth1984texbook}.
-```
-
-Then print bibliography with:
-
-```tex
-\printbibliography
-```
+MIT, see [LICENSE](LICENSE).
