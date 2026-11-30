@@ -4,7 +4,7 @@ set -euo pipefail
 usage() {
   cat <<'EOF'
 Usage:
-  ./scripts/finalize-submission.sh <venue> <bundle-name> [--title "..."] [--author "..."] [--date "..."] [--track "..."] [--url "..."] [--deadline "..."] [--corresponding "..."] [--keywords "..."] [--notes "..."] [--affiliation "..."] [--department "..."] [--institution "..."] [--city "..."] [--recipient "..."] [--venue-display "..."] [--fail-on-warning]
+  ./scripts/finalize-submission.sh <venue> <bundle-name> [--title "..."] [--author "..."] [--date "..."] [--track "..."] [--url "..."] [--deadline "..."] [--corresponding "..."] [--keywords "..."] [--notes "..."] [--affiliation "..."] [--department "..."] [--institution "..."] [--email "..."] [--city "..."] [--recipient "..."] [--venue-display "..."] [--fail-on-warning]
 
 Example:
   ./scripts/finalize-submission.sh ieee iclr-ready \
@@ -30,6 +30,7 @@ author=""
 affiliation="N/A"
 department="N/A"
 institution="N/A"
+email=""
 city="N/A"
 recipient="Editor-in-Chief"
 venue_display="${venue}"
@@ -100,6 +101,10 @@ while [[ $# -gt 0 ]]; do
       venue_display="${2:-$venue}"
       shift 2
       ;;
+    --email)
+      email="${2:-}"
+      shift 2
+      ;;
     --fail-on-warning)
       fail_on_warning=1
       shift
@@ -115,6 +120,15 @@ done
 ./scripts/generate-venue-submission.sh "$venue" "$bundle_name" "${scaffold_args[@]}" "${venue_args[@]}"
 
 bundle_path="bundles/submissions/${bundle_name}"
+
+# The venue templates carry institution and email placeholders in the
+# manuscript itself (\institute, \affiliation, IEEE author block).
+if [[ "$institution" != "N/A" ]]; then
+  REPLACEMENT="$institution" perl -pi -e 's/\QYour Institution\E/$ENV{REPLACEMENT}/g' "${bundle_path}/manuscript.tex"
+fi
+if [[ -n "$email" ]]; then
+  REPLACEMENT="$email" perl -pi -e 's/your\.email\@example\.com/$ENV{REPLACEMENT}/g' "${bundle_path}/manuscript.tex"
+fi
 ./scripts/customize-cover-letter.sh "${bundle_path}/cover_letter.tex" \
   --author "${author:-N/A}" \
   --affiliation "$affiliation" \

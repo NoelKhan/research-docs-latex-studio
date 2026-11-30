@@ -3,6 +3,7 @@
 A complete, creativity-first research writing project for academic and professional documents.
 
 This workspace is designed to help you write intense, publication-grade reports with:
+
 - High-quality typography and equations
 - Advanced tables and figures
 - Citation workflows
@@ -12,6 +13,7 @@ This workspace is designed to help you write intense, publication-grade reports 
 ## Recommended Tech Stack
 
 Primary stack (highly recommended):
+
 - TeX distribution: MacTeX (or TeX Live)
 - Build engine: latexmk
 - Bibliography: biber + biblatex
@@ -54,7 +56,7 @@ Primary stack (highly recommended):
 
 ```bash
 brew install --cask mactex-no-gui
-brew install pandoc
+brew install pandoc ripgrep   # ripgrep is used by the bundle check scripts
 ```
 
 2. Build the report PDF:
@@ -118,6 +120,7 @@ make epub
 ## Notes on Creativity and Design Range
 
 Use this studio to mix rigorous academia and bold visual storytelling:
+
 - Theorem/proof blocks for formal writing
 - Multi-panel figures and custom TikZ illustrations
 - Data-heavy tables with longtable and siunitx alignment
@@ -130,7 +133,7 @@ Use this studio to mix rigorous academia and bold visual storytelling:
 
 1. Draft structure in src/report.tex.
 2. Add references to refs/references.bib.
-3. Build figures in figures/*.tikz.
+3. Build figures in figures/\*.tikz.
 4. Compile with make report.
 5. Derive condensed versions in article/slides/poster.
 6. Export outreach versions via pandoc (HTML/DOCX/EPUB).
@@ -138,9 +141,11 @@ Use this studio to mix rigorous academia and bold visual storytelling:
 ## CI Automation
 
 This workspace now includes GitHub Actions automation at:
+
 - .github/workflows/research-docs-latex-studio.yml
 
 It automatically:
+
 - Builds all LaTeX PDFs on pushes and pull requests that touch this project
 - Builds HTML/DOCX/EPUB exports from manuscript.md
 - Uploads generated artifacts for download
@@ -160,9 +165,11 @@ Example:
 ```
 
 This creates:
+
 - drafts/battery-management-paper.tex
 
 Available profiles also include:
+
 - response
 - rebuttal
 - coverletter
@@ -198,6 +205,7 @@ Generate a venue-specific submission package:
 ```
 
 Supported venues:
+
 - ieee
 - acm
 - elsevier
@@ -258,6 +266,7 @@ Auto-fill cover letter placeholders directly (advanced usage):
 ```
 
 These create structured folders under:
+
 - bundles/submissions/
 - bundles/revisions/
 
