@@ -13,158 +13,50 @@ concurrency:
 permissions:
   contents: read
 
+# Each job runs the matching stage of ci/run.sh, the same script the local
+# pre-push gate runs.
 jobs:
   smoke-scripts:
     runs-on: ubuntu-latest
-    env:
-      FAIL_ON_WARNING: 'false'
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Ensure scripts are executable
-        run: |
-          chmod +x scripts/*.sh
-
       - name: Install ripgrep
         run: sudo apt-get update && sudo apt-get install -y ripgrep
 
-      - name: Smoke test draft generator
-        run: |
-          ./scripts/new-doc.sh whitepaper ci-smoke-whitepaper --title "CI Smoke" --author "Automation"
-          test -f drafts/ci-smoke-whitepaper.tex
+      - name: Run smoke-scripts
+        run: STAGES=smoke-scripts bash ci/run.sh --fast
 
-      - name: Smoke test submission bundle generator
-        run: |
-          ./scripts/generate-submission-bundle.sh ci-submission whitepaper --title "CI Bundle" --author "Automation"
-          test -f bundles/submissions/ci-submission/manuscript.tex
-          test -f bundles/submissions/ci-submission/cover_letter.tex
-
-      - name: Smoke test revision bundle generator
-        run: |
-          ./scripts/generate-revision-bundle.sh ci-revision report --title "CI Revision" --author "Automation"
-          test -f bundles/revisions/ci-revision/revised_manuscript.tex
-          test -f bundles/revisions/ci-revision/response_to_reviewers.tex
-
-      - name: Smoke test venue bundle generator
-        run: |
-          ./scripts/generate-venue-submission.sh ieee ci-venue --title "CI Venue" --author "Automation"
-          test -f bundles/submissions/ci-venue/manuscript.tex
-          test -f bundles/submissions/ci-venue/venue_requirements.md
-
-      - name: Smoke test bundle verification
-        run: |
-          ./scripts/verify-bundle.sh bundles/submissions/ci-submission submission
-          ./scripts/verify-bundle.sh bundles/revisions/ci-revision revision
-
-      - name: Smoke test bundle packaging
-        run: |
-          ./scripts/package-bundle.sh bundles/submissions/ci-submission
-          test -f dist/bundles/submissions/ci-submission.zip
-
-      - name: Smoke test manifest generation
-        run: |
-          ./scripts/generate-submission-manifest.sh bundles/submissions/ci-submission --venue ieee --track "Main" --url "https://example.org" --deadline "2026-01-01" --corresponding "Automation" --keywords "ci,smoke"
-          test -f bundles/submissions/ci-submission/submission_manifest.md
-
-      - name: Smoke test finalize pipeline
-        run: |
-          extra=""
-          if [[ "$FAIL_ON_WARNING" == "true" ]]; then
-            extra="--fail-on-warning"
-          fi
-          ./scripts/finalize-submission.sh springer ci-finalize --title "CI Finalize" --author "Automation" --track "Main" --url "https://example.org" --deadline "2026-01-01" --corresponding "Automation" --keywords "ci,finalize" --notes "CI smoke" --affiliation "Automation Lab" --department "Engineering" --institution "CI Org" --city "Remote" --recipient "Editor" --venue-display "Springer Conference" $extra
-          test -f bundles/submissions/ci-finalize/submission_manifest.md
-          test -f dist/bundles/submissions/ci-finalize-springer.zip
-
-      - name: Smoke test consistency and venue policy checks
-        run: |
-          ./scripts/validate-submission-consistency.sh bundles/submissions/ci-finalize
-          ./scripts/enforce-venue-filenames.sh bundles/submissions/ci-finalize --venue springer
-
-      - name: Smoke test placeholder lint (expected fail)
-        run: |
-          set +e
-          ./scripts/lint-bundle-placeholders.sh bundles/submissions/ci-submission
-          rc=$?
-          set -e
-          test "$rc" -ne 0
-
-      - name: Smoke test placeholder lint (pass path)
-        run: |
-          mkdir -p bundles/submissions/ci-clean/assets
-          cat > bundles/submissions/ci-clean/README.md <<'EOF'
-          # Clean Bundle
-          EOF
-          cat > bundles/submissions/ci-clean/manuscript.tex <<'EOF'
-          	itle{CI Clean}
-          \author{Automation}
-          EOF
-          cat > bundles/submissions/ci-clean/cover_letter.tex <<'EOF'
-          \opening{Dear Editor,}
-          EOF
-          cat > bundles/submissions/ci-clean/highlights.md <<'EOF'
-          - Clean highlight
-          EOF
-          cat > bundles/submissions/ci-clean/graphical_abstract.md <<'EOF'
-          Graphic notes complete.
-          EOF
-          cat > bundles/submissions/ci-clean/pre_submission_checklist.md <<'EOF'
-          Completed.
-          EOF
-          ./scripts/lint-bundle-placeholders.sh bundles/submissions/ci-clean
-
-      - name: Smoke test template wizard
-        run: |
-          printf '1\n3\n1\nn\n' | ./scripts/template-wizard.sh > /tmp/wizard.out
-          grep -q "Recommended profile: whitepaper" /tmp/wizard.out
+      - name: Upload CI report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ci-report-smoke-scripts
+          path: .ci/
+          include-hidden-files: true
 
   strict-bundle-gates:
     runs-on: ubuntu-latest
-    env:
-      FAIL_ON_WARNING: 'true'
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Ensure scripts are executable
-        run: |
-          chmod +x scripts/*.sh
-
       - name: Install ripgrep
         run: sudo apt-get update && sudo apt-get install -y ripgrep
 
-      - name: Build strict finalized bundle
-        run: |
-          extra=""
-          if [[ "$FAIL_ON_WARNING" == "true" ]]; then
-            extra="--fail-on-warning"
-          fi
-          ./scripts/finalize-submission.sh springer ci-strict \
-            --title "Strict Bundle" --author "Automation" --date "2026-01-01" \
-            --track "Main" --url "https://example.org" --deadline "2026-01-01" \
-            --corresponding "Automation" --keywords "strict,ci" --notes "Strict gate" \
-            --affiliation "Automation Lab" --department "Engineering" --institution "CI Org" --email "ci@example.org" \
-            --city "Remote" --recipient "Editor" --venue-display "Springer Conference" $extra
+      - name: Run strict-bundle-gates
+        run: STAGES=strict-bundle-gates bash ci/run.sh --fast
 
-      - name: Assert manifest exists
-        run: |
-          test -f bundles/submissions/ci-strict/submission_manifest.md
-
-      - name: Assert placeholder lint passes
-        run: |
-          ./scripts/lint-bundle-placeholders.sh bundles/submissions/ci-strict
-
-      - name: Assert packaged ZIP exists
-        run: |
-          test -f dist/bundles/submissions/ci-strict-springer.zip
-
-      - name: Assert consistency and venue policy pass
-        run: |
-          ./scripts/validate-submission-consistency.sh bundles/submissions/ci-strict
-          ./scripts/enforce-venue-filenames.sh bundles/submissions/ci-strict --venue springer
+      - name: Upload CI report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ci-report-strict-bundle-gates
+          path: .ci/
+          include-hidden-files: true
 
   build-latex:
     runs-on: ubuntu-latest
@@ -185,21 +77,18 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends texlive-full biber latexmk
 
+      # -k inside the stage builds every document, so one run lists all that
+      # fail; the stage also prints the LaTeX errors when the build fails.
       - name: Build all LaTeX PDFs
-        # -k: build every document, so one run lists all that fail
-        run: make -k all-pdf
+        run: STAGES=build-latex bash ci/run.sh
 
-      - name: Show LaTeX errors
-        if: failure()
-        run: |
-          for log in build/*.log; do
-            # -file-line-error writes errors as file:line: message
-            if grep -q -E '^(!|[^ :]+:[0-9]+: )' "$log"; then
-              echo "::group::$log"
-              grep -n -E -A4 '^(!|[^ :]+:[0-9]+: )' "$log" | head -40
-              echo "::endgroup::"
-            fi
-          done
+      - name: Upload CI report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ci-report-build-latex
+          path: .ci/
+          include-hidden-files: true
 
       - name: Upload PDF artifacts
         uses: actions/upload-artifact@v7
@@ -220,10 +109,15 @@ jobs:
           sudo apt-get install -y pandoc
 
       - name: Build cross-format exports
-        run: |
-          make html
-          make docx
-          make epub
+        run: STAGES=build-pandoc bash ci/run.sh
+
+      - name: Upload CI report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ci-report-build-pandoc
+          path: .ci/
+          include-hidden-files: true
 
       - name: Upload Pandoc artifacts
         uses: actions/upload-artifact@v7
