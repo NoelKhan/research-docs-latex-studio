@@ -4,6 +4,7 @@
 #   bash ci/run.sh --fast   smoke-scripts, strict-bundle-gates (need rg)
 #   bash ci/run.sh          adds build-latex (needs latexmk) and build-pandoc
 #                           (needs pandoc)
+# Test for the build-latex error dump: bash ci/test-build-latex.sh
 # STAGES=a,b limits the run to those stages. Tools are installed by the
 # workflow, not here: a stage whose tool is missing is recorded as skipped.
 set -euo pipefail
@@ -125,7 +126,9 @@ build_latex() {
       # -file-line-error writes errors as file:line: message
       if grep -q -E '^(!|[^ :]+:[0-9]+: )' "$log"; then
         echo "== $log"
-        grep -n -E -A4 '^(!|[^ :]+:[0-9]+: )' "$log" | head -40
+        # sed, not head: head exits after 40 lines, grep then dies of SIGPIPE
+        # and pipefail + errexit end the stage before the other logs.
+        grep -n -E -A4 '^(!|[^ :]+:[0-9]+: )' "$log" | sed -n '1,40p'
       fi
     done
   fi
